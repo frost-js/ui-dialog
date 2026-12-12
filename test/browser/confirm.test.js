@@ -12,11 +12,12 @@ test.describe('confirm', () => {
         await expect(page.locator('.modal-footer button').nth(1)).toHaveClass(/\bbtn-primary\b/);
     });
 
-    for (const { button, expected } of [
+    for (const { button, expected, keyboard } of [
         { button: 'Cancel', expected: false },
         { button: 'OK', expected: true },
+        { button: 'OK', expected: true, keyboard: true },
     ]) {
-        test(`reports ${expected} when ${button} is selected`, async ({ page }) => {
+        test(`reports ${expected} when ${button} is selected${keyboard ? ' with Enter' : ''}`, async ({ page }) => {
             await page.evaluate(() => {
                 window.result = null;
                 UI.confirm('Confirm content', (result) => {
@@ -25,7 +26,12 @@ test.describe('confirm', () => {
             });
             await expect(page.locator('.modal')).toHaveAttribute('aria-hidden', 'false');
 
-            await page.getByRole('button', { name: button }).click();
+            const action = page.getByRole('button', { name: button });
+            if (keyboard) {
+                await action.press('Enter');
+            } else {
+                await action.click();
+            }
 
             await expect(page.locator('.modal')).toHaveCount(0);
             expect(await page.evaluate(() => window.result)).toBe(expected);
