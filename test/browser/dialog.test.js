@@ -158,7 +158,9 @@ test.describe('Dialog', () => {
                 await expect(page.locator('.modal-backdrop')).toHaveCount(0);
                 await expect(page.locator('body')).not.toHaveClass(/\bmodal-open\b/);
                 expect(await page.evaluate(() => window.dialogEvents)).toEqual([
-                    'shown', 'hide', 'hidden',
+                    'shown',
+                    'hide',
+                    'hidden',
                 ]);
                 expect(await page.evaluate(() => window.dialog.node)).toBe(null);
                 expect(await page.evaluate(() => window.dialog.options)).toBe(null);
