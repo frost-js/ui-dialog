@@ -47,18 +47,18 @@ The ESM bundle imports `@fr0st/ui` and `@fr0st/query`. fQuery also imports `@fr0
 ```html
 <link
     rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/@fr0st/ui@5/dist/frost-ui.min.css">
+    href="https://cdn.jsdelivr.net/npm/@fr0st/ui@6/dist/frost-ui.min.css">
 <script type="importmap">
 {
     "imports": {
         "@fr0st/core": "https://cdn.jsdelivr.net/npm/@fr0st/core@5/dist/frost-core.esm.min.js",
-        "@fr0st/query": "https://cdn.jsdelivr.net/npm/@fr0st/query@6/dist/fquery.esm.min.js",
-        "@fr0st/ui": "https://cdn.jsdelivr.net/npm/@fr0st/ui@5/dist/frost-ui.esm.min.js"
+        "@fr0st/query": "https://cdn.jsdelivr.net/npm/@fr0st/query@7/dist/fquery.esm.min.js",
+        "@fr0st/ui": "https://cdn.jsdelivr.net/npm/@fr0st/ui@6/dist/frost-ui.esm.min.js"
     }
 }
 </script>
 <script type="module">
-    import { Dialog, alert, confirm } from 'https://cdn.jsdelivr.net/npm/@fr0st/ui-dialog@3/dist/frost-ui-dialog.esm.min.js';
+    import { Dialog, alert, confirm } from 'https://cdn.jsdelivr.net/npm/@fr0st/ui-dialog@4/dist/frost-ui-dialog.esm.min.js';
 </script>
 ```
 
@@ -75,9 +75,9 @@ Load the bundles from your own copy or a CDN:
 <!-- or -->
 <link
     rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/@fr0st/ui@5/dist/frost-ui.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@fr0st/ui@5/dist/frost-ui-bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@fr0st/ui-dialog@3/dist/frost-ui-dialog.min.js"></script>
+    href="https://cdn.jsdelivr.net/npm/@fr0st/ui@6/dist/frost-ui.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@fr0st/ui@6/dist/frost-ui-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fr0st/ui-dialog@4/dist/frost-ui-dialog.min.js"></script>
 <script>
     const { Dialog, alert, confirm } = globalThis.UI;
 </script>
