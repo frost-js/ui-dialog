@@ -14,7 +14,7 @@ Programmatic alert, confirmation, and custom modal dialogs for Frost UI.
 - Alert and confirm helpers with predictable action callbacks
 - Custom titles, content, buttons, sizes, backdrops, centering, and append targets
 - Text-safe string content and appendable DOM or fQuery content
-- Frost UI v4 transitions, focus trapping, stacked modal handling, and accessibility state
+- Frost UI transitions, focus trapping, stacked modal handling, and accessibility state
 - Native `Dialog` class with `alert()` and `confirm()` helpers
 - Frozen resolved options with read-only `node` and `options` accessors
 - Prebuilt ESM and UMD bundles with source maps
@@ -340,23 +340,9 @@ Dialog uses Frost UI modal styling. Apply the theme and `dir="rtl"` to the docum
 
 ## Development
 
-Install dependencies with `npm ci`, then install Playwright browsers with `npx playwright install --with-deps`.
+From a source checkout, run `npm ci` and `npm run build`, then open [the demo](./demo/index.html) in your browser. The demo loads its dependencies from jsDelivr.
 
-```bash
-npm test
-npm run lint
-npm run build
-```
-
-`npm test` rebuilds the bundles, then runs the Playwright suite in Chromium, Firefox, and WebKit. `npm run test:browser` runs the suite against the existing bundles, so rebuild after changing source files.
-
-After building, `npm run test:coverage` runs Chromium tests and writes coverage reports to `coverage/`.
-
-The test server uses port `3008` by default. Set `PORT` to use a different port.
-
-`npm run test:headed` and `npm run test:ui` also use the existing bundles and open headed browsers or the Playwright UI.
-
-After building, open [`demo/index.html`](./demo/index.html) in your browser. The demo uses the local build and loads its dependencies from jsDelivr.
+See [Contributing](./CONTRIBUTING.md) for linting and test instructions.
 
 ## License
 
